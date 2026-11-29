@@ -32,66 +32,74 @@ dns:
     - 1.1.1.1
     - 112.215.203.254
 proxies:
-  - name: "@free4allVPN| AHS -🇬🇧|91.72"
+  - name: "@free4allVPN| AHS -🇬🇧|130.9"
     server: 141.98.101.182
     port: 443
     type: ss
     cipher: aes-128-gcm
     password: shadowsocks7
     udp: true
-  - name: "@free4allVPN| AHS -🇬🇧|87.01"
+  - name: "@free4allVPN| AHS -🇬🇧|128.91"
     server: 82.38.31.205
     port: 8080
     type: ss
     cipher: chacha20-ietf-poly1305
     password: k1dBOmOB4oqi7Ump37a1bQ
     udp: true
-  - name: "@hope_net| AHS -🇵🇱|101.25"
+  - name: "@hope_net| AHS -🇵🇱|142.58"
     server: 217.30.10.44
     port: 9095
     type: ss
     cipher: aes-256-cfb
     password: N7j3pdTYkKmsy8CR
     udp: true
-  - name: "@hope_net| AHS -🇱🇻|119.24"
+  - name: "@hope_net| AHS -🇱🇻|153.46"
     server: 185.135.86.175
     port: 9094
     type: ss
     cipher: aes-256-cfb
     password: rpgbNnU9rDDU4aWZ
     udp: true
-  - name: "@hope_net| AHS -🇯🇵|177.81"
+  - name: "@hope_net| AHS -🇯🇵|129.36"
     server: 8.216.8.185
     port: 5555
     type: ss
     cipher: aes-256-gcm
     password: !<str> 123456
     udp: true
-  - name: "@v2rayngrit| AHS -🇩🇪|unavailable"
-    server: 57.129.113.16
-    port: 8388
+  - name: "@v2rayngrit| AHS -🇨🇭|134.78"
+    server: 23.166.88.189
+    port: 19999
     type: ss
-    cipher: chacha20-ietf-poly1305
-    password: NcAXc0UZI6yQJE1p8QmOv8
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=7
     udp: true
-  - name: "@v2rayngrit| AHS -🇺🇸|8.02"
-    server: 198.98.53.130
+  - name: "@v2rayngrit| AHS -🇳🇱|125.45"
+    server: 158.173.20.208
     port: 443
     type: ss
-    cipher: chacha20-ietf-poly1305
-    password: eDfN7SODQceIOmIAbtJJtK
+    cipher: aes-128-gcm
+    password: shadowsocks7
+    udp: true
+  - name: "@v2rayngrit| AHS -🇩🇪|138.82"
+    server: 47.254.169.3
+    port: 443
+    type: ss
+    cipher: 2022-blake3-chacha20-poly1305
+    password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=7
     udp: true
 proxy-groups:
   - name: MANUAL
     type: select
     proxies:
-      - "@free4allVPN| AHS -🇬🇧|91.72"
-      - "@free4allVPN| AHS -🇬🇧|87.01"
-      - "@hope_net| AHS -🇵🇱|101.25"
-      - "@hope_net| AHS -🇱🇻|119.24"
-      - "@hope_net| AHS -🇯🇵|177.81"
-      - "@v2rayngrit| AHS -🇩🇪|unavailable"
-      - "@v2rayngrit| AHS -🇺🇸|8.02"
+      - "@free4allVPN| AHS -🇬🇧|130.9"
+      - "@free4allVPN| AHS -🇬🇧|128.91"
+      - "@hope_net| AHS -🇵🇱|142.58"
+      - "@hope_net| AHS -🇱🇻|153.46"
+      - "@hope_net| AHS -🇯🇵|129.36"
+      - "@v2rayngrit| AHS -🇨🇭|134.78"
+      - "@v2rayngrit| AHS -🇳🇱|125.45"
+      - "@v2rayngrit| AHS -🇩🇪|138.82"
       - LOAD-BALANCE
       - BEST-PING
       - FALLBACK
@@ -102,37 +110,40 @@ proxy-groups:
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "@free4allVPN| AHS -🇬🇧|91.72"
-      - "@free4allVPN| AHS -🇬🇧|87.01"
-      - "@hope_net| AHS -🇵🇱|101.25"
-      - "@hope_net| AHS -🇱🇻|119.24"
-      - "@hope_net| AHS -🇯🇵|177.81"
-      - "@v2rayngrit| AHS -🇩🇪|unavailable"
-      - "@v2rayngrit| AHS -🇺🇸|8.02"
+      - "@free4allVPN| AHS -🇬🇧|130.9"
+      - "@free4allVPN| AHS -🇬🇧|128.91"
+      - "@hope_net| AHS -🇵🇱|142.58"
+      - "@hope_net| AHS -🇱🇻|153.46"
+      - "@hope_net| AHS -🇯🇵|129.36"
+      - "@v2rayngrit| AHS -🇨🇭|134.78"
+      - "@v2rayngrit| AHS -🇳🇱|125.45"
+      - "@v2rayngrit| AHS -🇩🇪|138.82"
   - name: BEST-PING
     type: url-test
     url: http://hi.bonds.id/ping
     interval: 300
     tolerance: 50
     proxies:
-      - "@free4allVPN| AHS -🇬🇧|91.72"
-      - "@free4allVPN| AHS -🇬🇧|87.01"
-      - "@hope_net| AHS -🇵🇱|101.25"
-      - "@hope_net| AHS -🇱🇻|119.24"
-      - "@hope_net| AHS -🇯🇵|177.81"
-      - "@v2rayngrit| AHS -🇩🇪|unavailable"
-      - "@v2rayngrit| AHS -🇺🇸|8.02"
+      - "@free4allVPN| AHS -🇬🇧|130.9"
+      - "@free4allVPN| AHS -🇬🇧|128.91"
+      - "@hope_net| AHS -🇵🇱|142.58"
+      - "@hope_net| AHS -🇱🇻|153.46"
+      - "@hope_net| AHS -🇯🇵|129.36"
+      - "@v2rayngrit| AHS -🇨🇭|134.78"
+      - "@v2rayngrit| AHS -🇳🇱|125.45"
+      - "@v2rayngrit| AHS -🇩🇪|138.82"
   - name: FALLBACK
     type: fallback
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "@free4allVPN| AHS -🇬🇧|91.72"
-      - "@free4allVPN| AHS -🇬🇧|87.01"
-      - "@hope_net| AHS -🇵🇱|101.25"
-      - "@hope_net| AHS -🇱🇻|119.24"
-      - "@hope_net| AHS -🇯🇵|177.81"
-      - "@v2rayngrit| AHS -🇩🇪|unavailable"
-      - "@v2rayngrit| AHS -🇺🇸|8.02"
+      - "@free4allVPN| AHS -🇬🇧|130.9"
+      - "@free4allVPN| AHS -🇬🇧|128.91"
+      - "@hope_net| AHS -🇵🇱|142.58"
+      - "@hope_net| AHS -🇱🇻|153.46"
+      - "@hope_net| AHS -🇯🇵|129.36"
+      - "@v2rayngrit| AHS -🇨🇭|134.78"
+      - "@v2rayngrit| AHS -🇳🇱|125.45"
+      - "@v2rayngrit| AHS -🇩🇪|138.82"
 rules:
   - MATCH,MANUAL
