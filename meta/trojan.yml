@@ -32,7 +32,15 @@ dns:
     - 1.1.1.1
     - 112.215.203.254
 proxies:
-  - name: "|@ovpn2| AHS -3.47"
+  - name: "|@VmessProtocol| AHS -70"
+    server: 107.174.218.92
+    port: 8443
+    type: trojan
+    password: dHv013vydkcElOjBP24jhj
+    skip-cert-verify: true
+    sni: 107.174.218.92
+    udp: true
+  - name: "|@ovpn2| AHS -6.53"
     server: 162.159.138.232
     port: 443
     type: trojan
@@ -45,7 +53,7 @@ proxies:
       headers:
         Host: fadaei.movieland.top
     udp: true
-  - name: "|@v2rayngrit| AHS -2.08"
+  - name: "|@v2rayngrit| AHS -5.74"
     server: 188.42.145.180
     port: 443
     type: trojan
@@ -58,7 +66,7 @@ proxies:
       headers:
         Host: www.volumerOot.coM.
     udp: true
-  - name: "|@v2rayngrit| AHS -4.3"
+  - name: "|@v2rayngrit| AHS -5.85"
     server: 188.42.145.180
     port: 443
     type: trojan
@@ -71,7 +79,7 @@ proxies:
       headers:
         Host: www.volumeroot.com
     udp: true
-  - name: "|@v2rayngrit| AHS -135.51"
+  - name: "|@v2rayngrit| AHS -120.06"
     server: 46.62.204.134
     port: 443
     type: trojan
@@ -88,10 +96,11 @@ proxy-groups:
   - name: MANUAL
     type: select
     proxies:
-      - "|@ovpn2| AHS -3.47"
-      - "|@v2rayngrit| AHS -2.08"
-      - "|@v2rayngrit| AHS -4.3"
-      - "|@v2rayngrit| AHS -135.51"
+      - "|@VmessProtocol| AHS -70"
+      - "|@ovpn2| AHS -6.53"
+      - "|@v2rayngrit| AHS -5.74"
+      - "|@v2rayngrit| AHS -5.85"
+      - "|@v2rayngrit| AHS -120.06"
       - LOAD-BALANCE
       - BEST-PING
       - FALLBACK
@@ -102,28 +111,31 @@ proxy-groups:
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "|@ovpn2| AHS -3.47"
-      - "|@v2rayngrit| AHS -2.08"
-      - "|@v2rayngrit| AHS -4.3"
-      - "|@v2rayngrit| AHS -135.51"
+      - "|@VmessProtocol| AHS -70"
+      - "|@ovpn2| AHS -6.53"
+      - "|@v2rayngrit| AHS -5.74"
+      - "|@v2rayngrit| AHS -5.85"
+      - "|@v2rayngrit| AHS -120.06"
   - name: BEST-PING
     type: url-test
     url: http://hi.bonds.id/ping
     interval: 300
     tolerance: 50
     proxies:
-      - "|@ovpn2| AHS -3.47"
-      - "|@v2rayngrit| AHS -2.08"
-      - "|@v2rayngrit| AHS -4.3"
-      - "|@v2rayngrit| AHS -135.51"
+      - "|@VmessProtocol| AHS -70"
+      - "|@ovpn2| AHS -6.53"
+      - "|@v2rayngrit| AHS -5.74"
+      - "|@v2rayngrit| AHS -5.85"
+      - "|@v2rayngrit| AHS -120.06"
   - name: FALLBACK
     type: fallback
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "|@ovpn2| AHS -3.47"
-      - "|@v2rayngrit| AHS -2.08"
-      - "|@v2rayngrit| AHS -4.3"
-      - "|@v2rayngrit| AHS -135.51"
+      - "|@VmessProtocol| AHS -70"
+      - "|@ovpn2| AHS -6.53"
+      - "|@v2rayngrit| AHS -5.74"
+      - "|@v2rayngrit| AHS -5.85"
+      - "|@v2rayngrit| AHS -120.06"
 rules:
   - MATCH,MANUAL
