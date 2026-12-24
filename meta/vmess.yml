@@ -32,7 +32,18 @@ dns:
     - 1.1.1.1
     - 112.215.203.254
 proxies:
-  - name: "@vpn_ioss| AHS -🚩|6.54"
+  - name: "@vpnfail_v2ray| AHS -🇮🇷|212.02"
+    server: 94.184.17.137
+    port: 8538
+    type: vmess
+    uuid: f7669088-5d64-48d7-a39d-8e9148f742a2
+    alterId: 0
+    cipher: auto
+    tls: false
+    skip-cert-verify: true
+    servername: ""
+    udp: true
+  - name: "@vpn_ioss| AHS -🚩|9.94"
     server: www.gptcloudai.com
     port: 443
     type: vmess
@@ -48,7 +59,7 @@ proxies:
       headers:
         Host: www.gptcloudai.com
     udp: true
-  - name: "@v2rayvmess| AHS -🇺🇸|7.3"
+  - name: "@v2rayvmess| AHS -🇺🇸|9.28"
     server: id-lb.vhax.net
     port: 80
     type: vmess
@@ -64,7 +75,7 @@ proxies:
       headers:
         Host: zoom.us
     udp: true
-  - name: "@v2ray1_ng| AHS -🇺🇸|80.88"
+  - name: "@v2ray1_ng| AHS -🇺🇸|49.51"
     server: 38.110.1.246
     port: 18000
     type: vmess
@@ -75,7 +86,7 @@ proxies:
     skip-cert-verify: true
     servername: ""
     udp: true
-  - name: "@v2ray1_ng| AHS -🇺🇸|75.09"
+  - name: "@v2ray1_ng| AHS -🇺🇸|50.82"
     server: 67.220.95.3
     port: 18000
     type: vmess
@@ -86,7 +97,7 @@ proxies:
     skip-cert-verify: true
     servername: ""
     udp: true
-  - name: "@v2ray_confings2| AHS -🇺🇸|117.61"
+  - name: "@v2ray_confings2| AHS -🇺🇸|41.09"
     server: 188.114.96.1
     port: 443
     type: vmess
@@ -106,11 +117,12 @@ proxy-groups:
   - name: MANUAL
     type: select
     proxies:
-      - "@vpn_ioss| AHS -🚩|6.54"
-      - "@v2rayvmess| AHS -🇺🇸|7.3"
-      - "@v2ray1_ng| AHS -🇺🇸|80.88"
-      - "@v2ray1_ng| AHS -🇺🇸|75.09"
-      - "@v2ray_confings2| AHS -🇺🇸|117.61"
+      - "@vpnfail_v2ray| AHS -🇮🇷|212.02"
+      - "@vpn_ioss| AHS -🚩|9.94"
+      - "@v2rayvmess| AHS -🇺🇸|9.28"
+      - "@v2ray1_ng| AHS -🇺🇸|49.51"
+      - "@v2ray1_ng| AHS -🇺🇸|50.82"
+      - "@v2ray_confings2| AHS -🇺🇸|41.09"
       - LOAD-BALANCE
       - BEST-PING
       - FALLBACK
@@ -121,31 +133,34 @@ proxy-groups:
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "@vpn_ioss| AHS -🚩|6.54"
-      - "@v2rayvmess| AHS -🇺🇸|7.3"
-      - "@v2ray1_ng| AHS -🇺🇸|80.88"
-      - "@v2ray1_ng| AHS -🇺🇸|75.09"
-      - "@v2ray_confings2| AHS -🇺🇸|117.61"
+      - "@vpnfail_v2ray| AHS -🇮🇷|212.02"
+      - "@vpn_ioss| AHS -🚩|9.94"
+      - "@v2rayvmess| AHS -🇺🇸|9.28"
+      - "@v2ray1_ng| AHS -🇺🇸|49.51"
+      - "@v2ray1_ng| AHS -🇺🇸|50.82"
+      - "@v2ray_confings2| AHS -🇺🇸|41.09"
   - name: BEST-PING
     type: url-test
     url: http://hi.bonds.id/ping
     interval: 300
     tolerance: 50
     proxies:
-      - "@vpn_ioss| AHS -🚩|6.54"
-      - "@v2rayvmess| AHS -🇺🇸|7.3"
-      - "@v2ray1_ng| AHS -🇺🇸|80.88"
-      - "@v2ray1_ng| AHS -🇺🇸|75.09"
-      - "@v2ray_confings2| AHS -🇺🇸|117.61"
+      - "@vpnfail_v2ray| AHS -🇮🇷|212.02"
+      - "@vpn_ioss| AHS -🚩|9.94"
+      - "@v2rayvmess| AHS -🇺🇸|9.28"
+      - "@v2ray1_ng| AHS -🇺🇸|49.51"
+      - "@v2ray1_ng| AHS -🇺🇸|50.82"
+      - "@v2ray_confings2| AHS -🇺🇸|41.09"
   - name: FALLBACK
     type: fallback
     url: http://hi.bonds.id/ping
     interval: 300
     proxies:
-      - "@vpn_ioss| AHS -🚩|6.54"
-      - "@v2rayvmess| AHS -🇺🇸|7.3"
-      - "@v2ray1_ng| AHS -🇺🇸|80.88"
-      - "@v2ray1_ng| AHS -🇺🇸|75.09"
-      - "@v2ray_confings2| AHS -🇺🇸|117.61"
+      - "@vpnfail_v2ray| AHS -🇮🇷|212.02"
+      - "@vpn_ioss| AHS -🚩|9.94"
+      - "@v2rayvmess| AHS -🇺🇸|9.28"
+      - "@v2ray1_ng| AHS -🇺🇸|49.51"
+      - "@v2ray1_ng| AHS -🇺🇸|50.82"
+      - "@v2ray_confings2| AHS -🇺🇸|41.09"
 rules:
   - MATCH,MANUAL
