@@ -1,0 +1,221 @@
+port: 7890
+socks-port: 7891
+redir-port: 7892
+mixed-port: 7893
+tproxy-port: 7895
+ipv6: false
+mode: rule
+log-level: silent
+allow-lan: true
+external-controller: 0.0.0.0:9090
+secret: ""
+bind-address: "*"
+unified-delay: true
+profile:
+  store-selected: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  listen: 0.0.0.0:7874
+  nameserver:
+    - 8.8.8.8
+    - 1.0.0.1
+    - https://dns.google/dns-query
+  fallback:
+    - 1.1.1.1
+    - 8.8.4.4
+    - https://cloudflare-dns.com/dns-query
+    - 112.215.203.254
+  default-nameserver:
+    - 8.8.8.8
+    - 1.1.1.1
+    - 112.215.203.254
+proxies:
+  - name: "|@oneclickvpnkeys| AHS -165.64"
+    server: be1.vpnjantit.com
+    port: 8443
+    type: trojan
+    password: hgjkkjk66-vpnjantit.com
+    skip-cert-verify: true
+    sni: ""
+    udp: true
+  - name: "|@oneclickvpnkeys| AHS -6.38"
+    server: 91.228.155.198
+    port: 8443
+    type: trojan
+    password: 0c075281-23c1-4e73-b52f-86e6991a537c
+    skip-cert-verify: true
+    sni: 62edj.njxo.xha.6a.10081.cc.cd
+    network: ws
+    ws-opts:
+      path: /pg/li8571-f86256e9bb5299f2
+      headers:
+        Host: 62edj.njxo.xha.6a.10081.cc.cd
+    udp: true
+  - name: "|@oneclickvpnkeys| AHS -6.41"
+    server: 91.228.155.198
+    port: 443
+    type: trojan
+    password: 0c075281-23c1-4e73-b52f-86e6991a537c
+    skip-cert-verify: true
+    sni: a6lcn.d1pu.3vx.yg.250602.cc.cd
+    network: ws
+    ws-opts:
+      path: /pg/li8571-f86256e9bb5299f2
+      headers:
+        Host: a6lcn.d1pu.3vx.yg.250602.cc.cd
+    udp: true
+  - name: "|@VmessProtocol| AHS -6.37"
+    server: 104.18.35.86
+    port: 443
+    type: trojan
+    password: humanity
+    skip-cert-verify: true
+    sni: www.volumerOot.coM.
+    network: ws
+    ws-opts:
+      path: /assignment
+      headers:
+        Host: www.volumerOot.coM.
+    udp: true
+  - name: "|@VmessProtocol| AHS -5.95"
+    server: 188.114.97.6
+    port: 443
+    type: trojan
+    password: humanity
+    skip-cert-verify: true
+    sni: www.calmlunch.com
+    network: ws
+    ws-opts:
+      path: /assignment
+      headers:
+        Host: www.calmlunch.com
+    udp: true
+  - name: "|@VmessProtocol| AHS -165.51"
+    server: eu1.px.enzonic.com
+    port: 21402
+    type: trojan
+    password: CiK7coMJSTGbfhRFYJGCDJQM
+    skip-cert-verify: true
+    sni: eu1.px.enzonic.com
+    udp: true
+  - name: "|@ovpn2| AHS -5.74"
+    server: 162.159.138.232
+    port: 443
+    type: trojan
+    password: dQDQCtns4R
+    skip-cert-verify: true
+    sni: fadaei.movieland.top
+    network: ws
+    ws-opts:
+      path: static34528
+      headers:
+        Host: fadaei.movieland.top
+    udp: true
+  - name: "|@v2rayngrit| AHS -6.24"
+    server: 188.42.145.180
+    port: 443
+    type: trojan
+    password: humanity
+    skip-cert-verify: true
+    sni: wWw.Volumeroot.cOm.
+    network: ws
+    ws-opts:
+      path: /assignment
+      headers:
+        Host: www.volumerOot.coM.
+    udp: true
+  - name: "|@v2rayngrit| AHS -6.24 2"
+    server: 188.42.145.180
+    port: 443
+    type: trojan
+    password: humanity
+    skip-cert-verify: true
+    sni: www.volumeroot.com
+    network: ws
+    ws-opts:
+      path: /assignment
+      headers:
+        Host: www.volumeroot.com
+    udp: true
+  - name: "|@v2rayngrit| AHS -166.85"
+    server: 46.62.204.134
+    port: 443
+    type: trojan
+    password: humanity
+    skip-cert-verify: true
+    sni: www.pleadcourt.org
+    network: ws
+    ws-opts:
+      path: /assignment
+      headers:
+        Host: www.pleadcourt.org
+    udp: true
+proxy-groups:
+  - name: MANUAL
+    type: select
+    proxies:
+      - "|@oneclickvpnkeys| AHS -165.64"
+      - "|@oneclickvpnkeys| AHS -6.38"
+      - "|@oneclickvpnkeys| AHS -6.41"
+      - "|@VmessProtocol| AHS -6.37"
+      - "|@VmessProtocol| AHS -5.95"
+      - "|@VmessProtocol| AHS -165.51"
+      - "|@ovpn2| AHS -5.74"
+      - "|@v2rayngrit| AHS -6.24"
+      - "|@v2rayngrit| AHS -6.24 2"
+      - "|@v2rayngrit| AHS -166.85"
+      - LOAD-BALANCE
+      - BEST-PING
+      - FALLBACK
+      - DIRECT
+  - name: LOAD-BALANCE
+    type: load-balance
+    strategy: consistent-hashing
+    url: http://hi.bonds.id/ping
+    interval: 300
+    proxies:
+      - "|@oneclickvpnkeys| AHS -165.64"
+      - "|@oneclickvpnkeys| AHS -6.38"
+      - "|@oneclickvpnkeys| AHS -6.41"
+      - "|@VmessProtocol| AHS -6.37"
+      - "|@VmessProtocol| AHS -5.95"
+      - "|@VmessProtocol| AHS -165.51"
+      - "|@ovpn2| AHS -5.74"
+      - "|@v2rayngrit| AHS -6.24"
+      - "|@v2rayngrit| AHS -6.24 2"
+      - "|@v2rayngrit| AHS -166.85"
+  - name: BEST-PING
+    type: url-test
+    url: http://hi.bonds.id/ping
+    interval: 300
+    tolerance: 50
+    proxies:
+      - "|@oneclickvpnkeys| AHS -165.64"
+      - "|@oneclickvpnkeys| AHS -6.38"
+      - "|@oneclickvpnkeys| AHS -6.41"
+      - "|@VmessProtocol| AHS -6.37"
+      - "|@VmessProtocol| AHS -5.95"
+      - "|@VmessProtocol| AHS -165.51"
+      - "|@ovpn2| AHS -5.74"
+      - "|@v2rayngrit| AHS -6.24"
+      - "|@v2rayngrit| AHS -6.24 2"
+      - "|@v2rayngrit| AHS -166.85"
+  - name: FALLBACK
+    type: fallback
+    url: http://hi.bonds.id/ping
+    interval: 300
+    proxies:
+      - "|@oneclickvpnkeys| AHS -165.64"
+      - "|@oneclickvpnkeys| AHS -6.38"
+      - "|@oneclickvpnkeys| AHS -6.41"
+      - "|@VmessProtocol| AHS -6.37"
+      - "|@VmessProtocol| AHS -5.95"
+      - "|@VmessProtocol| AHS -165.51"
+      - "|@ovpn2| AHS -5.74"
+      - "|@v2rayngrit| AHS -6.24"
+      - "|@v2rayngrit| AHS -6.24 2"
+      - "|@v2rayngrit| AHS -166.85"
+rules:
+  - MATCH,MANUAL
